@@ -53,7 +53,8 @@ class SSLTrainer:
         device = device or ("cuda" if torch.cuda.is_available() else "cpu")
         mf = torch.channels_last if config.training.channels_last else torch.contiguous_format
         method = method.to(device, memory_format=mf)
-        optimizer = build_optimizer(method.parameters(), config)  # Ignore the target (requires_grad=False).
+        train_params = [p for p in method.parameters() if p.requires_grad]
+        optimizer = build_optimizer(train_params, config)
         scheduler = build_scheduler(optimizer, config)
         return cls(method, optimizer, device, scheduler, monitor_fn,
                    monitor_every=config.ssl.monitor.knn_every, save_function=save_function,
