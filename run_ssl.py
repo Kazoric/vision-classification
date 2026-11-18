@@ -31,7 +31,7 @@ SEED = 42
 DATASET = "STL10"
 IMAGE_SIZE = (96, 96)
 USE_STATS = True
-BACKBONE = {"name": "convnextv2_atto", "stem": "small"}
+BACKBONE = {"name": "resnet18", "stem": "small"}
 NUM_CLASSES = 10
 
 SSL_EPOCHS = 2 if SMOKE else 100
@@ -57,10 +57,10 @@ def run_ssl():
         "optimizer": {"type": "AdamW", "params": {"weight_decay": 0.0001, "betas": [0.9, 0.999]}},
         "scheduler": {"type": "CosineAnnealingLR", "params": {"T_max": SSL_EPOCHS - SSL_WARMUP}},
         "ssl": {
-            "method": "fcmae",
+            "method": "simsiam",
             # "params": {"projection_dim": 256, "hidden_dim": 1024, "tau_base": 0.99},
-            "params": {"mask_ratio": 0.6, "decoder_dim": 512, "decoder_depth": 1, "norm_pix_loss": True},
-            # "params": {"projection_dim": 256, "hidden_dim": 1024},
+            # "params": {"mask_ratio": 0.6, "decoder_dim": 512, "decoder_depth": 1, "norm_pix_loss": True},
+            "params": {"projection_dim": 256, "hidden_dim": 1024},
             "augmentation": {
                 "crop_scale": [0.2, 1.0],
                 "color_jitter": [0.4, 0.4, 0.2, 0.1],

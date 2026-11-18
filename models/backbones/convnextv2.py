@@ -124,7 +124,7 @@ class _MaskedBlocks(nn.Module):
         return x
 
 @register_backbone("convnextv2")
-class ConvNeXtV2Backbone(nn.Module):
+class ConvNeXtV2Backbone(BaseBackbone):
     def __init__(self, depths=(2, 2, 6, 2), dims=(64, 128, 256, 512), stem="imagenet"):
         super().__init__()
         self.stem_stride = {"cifar": 1, "small": 2, "imagenet": 4}[stem]
@@ -148,6 +148,9 @@ class ConvNeXtV2Backbone(nn.Module):
     @property
     def feature_dim(self):
         return self._dims[-1]
+
+    def get_target_layer(self):
+        return self.stages[-1].blocks[-1].dwconv
  
     @property
     def total_stride(self):
