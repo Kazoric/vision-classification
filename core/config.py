@@ -68,10 +68,10 @@ class SchedulerConfig:
 
 @dataclass
 class MetricsConfig:
-    monitor_metric: str = "Top-1 Accuracy"
+    monitor_metric: str = "top_1_accuracy"
     monitor_mode: str = "max"
     metric_functions: Dict[str, Any] = field(
-        default_factory=lambda: {"Top-1 Accuracy": ("topk_accuracy_torch", {"k": 1})}
+        default_factory=lambda: {"top_1_accuracy": ("topk_accuracy_torch", {"k": 1})}
     )
 
 
@@ -139,7 +139,7 @@ class Config:
     @classmethod
     def from_dict(cls, d: Dict[str, Any]) -> "Config":
         metrics_raw = d.get("metrics", {}).copy()
-        monitor_metric = metrics_raw.pop("monitor_metric", "Top-1 Accuracy")
+        monitor_metric = metrics_raw.pop("monitor_metric", "top_1_accuracy")
         monitor_mode = metrics_raw.pop("monitor_mode", "max")
 
         metric_functions = metrics_raw.pop("metric_functions", None)

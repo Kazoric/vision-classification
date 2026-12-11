@@ -369,11 +369,11 @@ class STL10Unlabeled(torch.utils.data.Dataset):
 
     def __init__(self, root_dir: str, transform=None):
         path = os.path.join(root_dir, "stl10_binary", "unlabeled_X.bin")
-        if not os.path.exists(path):                       # premier lancement : déclenche le téléchargement
+        if not os.path.exists(path):
             datasets.STL10(root=root_dir, split="train", download=True)
         self.path, self.transform = path, transform
         self.n = os.path.getsize(path) // (3 * 96 * 96)
-        self._data = None                                  # ouvert dans chaque worker, jamais picklé
+        self._data = None
 
     def __len__(self):
         return self.n
@@ -384,7 +384,7 @@ class STL10Unlabeled(torch.utils.data.Dataset):
         img = Image.fromarray(np.ascontiguousarray(np.transpose(self._data[i], (2, 1, 0))))
         if self.transform is not None:
             img = self.transform(img)
-        return img, -1                                     # pas de label
+        return img, -1                                     # no label
 
 
 @register_dataset("STL10")

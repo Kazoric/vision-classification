@@ -43,7 +43,7 @@ class Model(nn.Module):
         self.net = Classifier(backbone, m.num_classes,
                               hidden_dim=m.hidden_dim, dropout=m.dropout)
 
-        # Load SSL weights and optionally freeze the backbone before creating the optimizer.
+        # Load SSL weights and optionally freeze the backbone.
         if m.pretrained_backbone:
             self.net.load_backbone(m.pretrained_backbone)
         if m.freeze_backbone:
